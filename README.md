@@ -89,6 +89,7 @@ Drop the `/hunts` folder into an Obsidian vault and you get a self-building know
 hunter-gatherer/
 │
 ├── README.md                          ← you are here
+├── LICENSE                            ← MIT
 │
 ├── /skills
 │     ├── coordinator.md               ← orchestrates the whole hunt
@@ -113,8 +114,11 @@ hunter-gatherer/
 │     ├── evaluated.md
 │     └── deep-dive.md
 │
-└── /spec
-      └── contributing.md              ← build your own hunter
+├── /spec
+│     └── contributing.md              ← build your own hunter
+│
+└── /examples
+      └── 2026-12-29_how-hunters-are-selected/   ← a finished hunt (format example)
 ```
 
 ---
@@ -184,5 +188,5 @@ MIT — free to use, fork, extend, and build on.
 
 ---
 
-*Built by [Fabian / Axom AI](https://github.com/axomai)*
+*Built by [Fabian / Axom AI](https://github.com/fdavis77)*
 *Open-sourced for the community.*

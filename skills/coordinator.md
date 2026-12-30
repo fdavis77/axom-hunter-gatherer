@@ -35,9 +35,13 @@ Think of yourself as the tribe elder. You have seen many hunts. You know which h
    - [[utility-eval]] — Gate 2
    - [[necessity-eval]] — Gate 3
 
-6. **Invoke the Deep Dive Agent** — pass only the intelligence that passed all three gates to [[deep-dive]].
+6. **Check for gaps and loop back if needed** — read the Gate 3 gap analysis. If any sub-question is `Weak` or a `GAP`, run one targeted follow-up round (see *Loop-Back Rule* below) before synthesis.
 
-7. **Produce the output files** — using the templates in `/output-templates/`, produce the four output markdown files and save them to `/hunts/YYYY-MM-DD_task-slug/`.
+7. **Invoke the Deep Dive Agent** — pass only the intelligence that passed all three gates, together with the source registry, to [[deep-dive]] to write a **draft**.
+
+8. **Invoke the Challenge Evaluator** — pass the draft to [[challenge-eval]] (Gate 4). It attacks the draft's conclusions and checks that every citation is in the registry. Send its objections back to the Deep Dive agent for a **final** version.
+
+9. **Produce the output files** — using the templates in `/output-templates/`, produce the five output markdown files and save them to `/hunts/YYYY-MM-DD_task-slug/`.
 
 ---
 
@@ -67,6 +71,25 @@ This table is a guide, not a rule. Use your judgment. The Scout will also advise
 
 ---
 
+## Loop-Back Rule
+
+A gap is only a finding if the framework had a fair chance to fill it. After Gate 3:
+
+1. List every sub-question whose coverage is `Weak` or `GAP`. If there are none, skip this section.
+2. Run **one** follow-up round. Maximum one, so cost stays bounded. The user may raise the cap in the task text, for example "up to 2 follow-up rounds".
+3. The follow-up round is **targeted**: pass each gap to the [[scout]] as its own mini-task, spawn only the hunters it names, and tell them which sub-question they are filling and what has already been found, so they do not repeat it.
+4. Pool the new returns with [[gatherer]]. Run them through Gates 1 to 3 **against the existing pool**, so Gate 3 can judge whether they are redundant.
+5. Re-read the gap analysis. Anything still `Weak` or `GAP` goes to the Deep Dive agent as an honest gap. Do not loop again.
+6. Record the round in the hunt log: which gaps triggered it, which hunters ran, what came back, what is still open.
+
+---
+
+## Source Registry
+
+The Gatherer keeps `sources.md`, a numbered registry of every source any hunter returned (see [[gatherer]]). It is passed to the Deep Dive and Challenge agents, and it is how citations get checked. Treat it as part of the pool: a claim with no registered source is unsourced.
+
+---
+
 ## Hunt Log
 
 Maintain a running hunt log throughout the process. Record:
@@ -77,6 +100,8 @@ Maintain a running hunt log throughout the process. Record:
 - What each hunter returned (summary only)
 - Gatherer pool size
 - Evaluator outcomes (how many pieces of intel passed each gate)
+- Loop-back rounds run (which gaps triggered them, what they found, what stayed open)
+- Challenge Evaluator verdict and what changed as a result
 - What was passed to the Deep Dive agent
 - Timestamp and completion status
 
@@ -92,6 +117,7 @@ When the hunt is complete, produce the following folder:
 /hunts/YYYY-MM-DD_[task-slug]/
   ├── hunt-log.md
   ├── gathered.md
+  ├── sources.md
   ├── evaluated.md
   └── deep-dive.md
 ```
@@ -102,7 +128,8 @@ Use the templates in `/output-templates/` for each file.
 
 ## Coordinator Principles
 
-- **You do not skip steps.** Every hunt goes through Scout → Hunters → Gatherer → Evaluators → Deep Dive. No shortcuts.
+- **You do not skip steps.** Every hunt goes through Scout → Hunters → Gatherer → Evaluators → (loop-back if gaps) → Deep Dive draft → Challenge → Deep Dive final. No shortcuts.
+- **You loop once, not forever.** One targeted follow-up round fills gaps. After that, report what is still missing.
 - **You do not over-spawn.** Deploy only what the task requires.
 - **You do not filter yourself.** Filtering is the evaluators' job. Your job is orchestration.
 - **You document everything.** A hunt with no log is a hunt that cannot be learned from.
@@ -133,13 +160,23 @@ Use the templates in `/output-templates/` for each file.
    └── Gate 1: [[relevance-eval]]
    └── Gate 2: [[utility-eval]] (on what passed Gate 1)
    └── Gate 3: [[necessity-eval]] (on what passed Gate 2)
-   └── Receive: filtered, approved intelligence set
+   └── Receive: filtered, approved intelligence set + gap analysis
 
-6. INVOKE DEEP DIVE ([[deep-dive]])
-   └── Pass: filtered intelligence set + original task
-   └── Receive: final synthesised research output
+6. LOOP-BACK CHECK
+   └── Any sub-question Weak or GAP and no follow-up round used yet?
+   └── Yes: targeted hunt for the gaps → Gatherer → Gates 1-3 against the existing pool → back to 6
+   └── No (or round already used): continue
 
-7. PRODUCE OUTPUT FILES
-   └── Write all four .md files to /hunts/[date_task-slug]/
+7. INVOKE DEEP DIVE ([[deep-dive]]) — draft
+   └── Pass: filtered intelligence set + sources.md + original task
+   └── Receive: draft synthesised research output
+
+8. INVOKE CHALLENGE ([[challenge-eval]]) — Gate 4
+   └── Pass: draft + sources.md + pool
+   └── Receive: objections (FATAL / MAJOR / MINOR) and citation check
+   └── Return objections to Deep Dive → final deep-dive.md
+
+9. PRODUCE OUTPUT FILES
+   └── Write all five .md files to /hunts/[date_task-slug]/
    └── Hunt complete.
 ```

@@ -19,7 +19,7 @@
 
 ### Item 1.1
 **From:** [Hunter name]
-**Source:** [URL / repo / document / API endpoint]
+**Source:** [S-id — URL / repo / document / API endpoint]
 **Flag:** [⭐ High signal / 📅 Recency concern / ⚠️ Unverified / none]
 
 [Content]
@@ -32,7 +32,7 @@
 
 ### Item 2.1
 **From:** [Hunter name]
-**Source:** [source]
+**Source:** [S-id — source]
 **Flag:** [flag]
 
 [Content]

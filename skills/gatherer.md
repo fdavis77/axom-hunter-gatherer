@@ -51,6 +51,16 @@ Group the remaining intel items by topic or theme. Don't force every item into a
 
 This helps the Evaluators work through related information together rather than in isolation.
 
+### Step 3b: Build the source registry
+
+Give every distinct source a stable ID (`S1`, `S2`, ...) and record it in `sources.md` (template: `/output-templates/sources.md`). For each source note:
+
+- the exact URL, repo path, issue number, document and page, or API endpoint, as the hunter returned it
+- which hunter returned it, and when it was retrieved
+- **depth read**: `full` (the hunter read the source itself), `excerpt` (part of it), or `snippet` (only a search-result summary)
+
+Put the source ID on every item (`**Source:** S3 — ...`). If a hunter returned an item with no concrete reference, flag it `⚠️ Unverified` and register it as `S?`. Do not invent a reference to fill the gap. If two sources are the same document, register one ID and note the alias.
+
 ### Step 4: Flag high-signal items
 
 Before passing to Evaluators, apply a simple pre-screen:
@@ -58,6 +68,7 @@ Before passing to Evaluators, apply a simple pre-screen:
 - Flag items that appear in multiple sources (corroborated)
 - Flag items that are surprising, contradictory, or unexpected
 - Flag items that may be outdated or of uncertain quality
+- Flag items whose source depth is `snippet` or whose reference is missing
 
 These flags are **suggestions for the Evaluators**, not decisions.
 
@@ -88,7 +99,7 @@ Save this as `gathered.md` in the output folder.
 
 ### Item 1.1
 **From:** [Hunter name]
-**Source:** [URL / repo / document / API]
+**Source:** [S-id — URL / repo / document / API]
 **Flag:** [⭐ High signal / 📅 Recency concern / ⚠️ Unverified / none]
 [Content]
 
@@ -126,4 +137,5 @@ Save this as `gathered.md` in the output folder.
 - **Deduplication is not deletion.** Log every duplicate you find and the corroboration it represents. Corroborated information is more valuable, not less.
 - **Organisation aids evaluation.** The cleaner you lay out the intelligence pool, the faster and more accurately the Evaluators can work.
 - **Flags are suggestions.** Your high-signal flags help the Evaluators prioritise. They are not decisions. The Evaluators may override any flag.
+- **The registry is only as honest as its entries.** Never upgrade a `snippet` to `full`. The registry exists so that citations can be checked later.
 - **Volume is not quality.** A pool of 8 excellent, well-organised intel items is better than a pool of 40 poorly structured ones. If you notice extreme redundancy, note it.

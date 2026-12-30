@@ -2,7 +2,7 @@
 
 **Hunt date:** 2026-12-29
 **Task:** How does Hunter-Gatherer decide which hunters to spawn for a task?
-**Intelligence pool:** 2 items
+**Intelligence pool:** 2 items kept (S1, S2), S3 dropped as redundant
 
 ---
 
@@ -16,11 +16,11 @@ The Coordinator spawns hunters selectively. It reasons about the type of informa
 
 ### The rule
 
-Before spawning anything the Coordinator asks what kind of information is required, which sources are likely to contain it, and which are clearly irrelevant. Hunters are spawned only for sources with a reasonable probability of relevant material. Spawning all of them is explicitly not the default.
+Before spawning anything the Coordinator asks what kind of information is required, which sources are likely to contain it, and which are clearly irrelevant. Hunters are spawned only for sources with a reasonable probability of relevant material. Spawning all of them is explicitly not the default [S1, S3].
 
 ### The default mapping
 
-The Hunter selection guide pairs task types with hunters, such as technical research with Web and GitHub, and document analysis with Docs.
+The Hunter selection guide pairs task types with hunters, such as technical research with Web and GitHub, and document analysis with Docs [S2].
 
 ---
 
@@ -30,6 +30,11 @@ The Hunter selection guide pairs task types with hunters, such as technical rese
 |---|---|---|
 | Selection rule | High | Stated directly in the Coordinator skill |
 | Task-to-hunter mapping | Medium | Only the first rows of the table were gathered |
+
+---
+
+## Challenge Results
+Verdict: STANDS. No objections.
 
 ---
 
@@ -47,5 +52,6 @@ Run a follow-up hunt on the Scout's role.
 
 ## Source Index
 
-1. Coordinator skill — `skills/coordinator.md`
-2. Coordinator skill, selection table — `skills/coordinator.md`
+1. S1 — `skills/coordinator.md`, decision logic — full
+2. S2 — `skills/coordinator.md`, selection table — full
+3. S3 — `README.md`, design principles — full

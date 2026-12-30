@@ -83,3 +83,28 @@
 - **Final pool for Deep Dive:** [n]
 
 **Coverage gaps:** [list]
+
+---
+
+# Gate 4 — Challenge Evaluation
+
+**Evaluator:** Challenge Evaluator
+**Draft reviewed:** deep-dive.md (draft)
+
+## Objections
+
+| # | Severity | Claim attacked | Attack type | Objection | Resolved by |
+|---|---|---|---|---|---|
+| 1 | [FATAL / MAJOR / MINOR] | [claim] | [type] | [objection] | [revise / lower confidence / rebut] |
+
+## Citation Check
+
+| Citation | In registry? | Supports claim? | Depth adequate? | Note |
+|---|---|---|---|---|
+| [S-id] | [Yes / No] | [Yes / No] | [Yes / No] | |
+
+## Gate 4 Summary
+- Load-bearing claims attacked: [n]
+- FATAL: [n]  MAJOR: [n]  MINOR: [n]
+- Citation failures: [n]
+- **Verdict:** [STANDS / STANDS WITH CHANGES / MUST REVISE]

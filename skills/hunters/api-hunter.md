@@ -121,3 +121,4 @@ When a query fails:
 - **Respect rate limits.** Do not hammer endpoints. Pace queries appropriately.
 - **Minimal footprint.** Request only the data you need. Do not over-query.
 - **Security matters.** Never log or expose API keys, tokens, or credentials in your output. Reference them by name only (e.g., "authenticated with user-provided API key").
+- **Record the exact reference and how much you read.** For every item give the precise URL, path, issue number, page or endpoint, and say whether you read the source in `full`, an `excerpt`, or only a search `snippet`. The Gatherer registers this, and the Challenge Evaluator checks citations against it.

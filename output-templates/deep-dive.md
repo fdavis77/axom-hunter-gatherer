@@ -67,10 +67,16 @@
 
 ---
 
+## Challenge Results
+
+[Added on the final pass. For each objection raised by the Challenge Evaluator: the objection, its severity, and what you did about it (revised the finding, lowered confidence, or rebutted it with evidence from the pool).]
+
+---
+
 ## Source Index
 
-[A clean list of every source used in this deep dive, with URLs or document references where available]
+[Only sources cited above, by registry ID, copied from `sources.md`. Never list a source that is not in the registry.]
 
-1. [Source 1] — [URL or reference]
-2. [Source 2] — [URL or reference]
+1. S1 — [URL or reference] — [depth read]
+2. S2 — [URL or reference] — [depth read]
 [...]

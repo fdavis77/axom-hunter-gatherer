@@ -32,6 +32,11 @@ The answer lives entirely in this repository's own skill files. No open-web, doc
 
 ---
 
+## Loop-Back Rounds
+none
+
+---
+
 ## Evaluation Pipeline
 
 | Gate | Evaluator | Items in | Items out | Pass rate |
@@ -39,7 +44,8 @@ The answer lives entirely in this repository's own skill files. No open-web, doc
 | Gate 1 | Relevance | 3 | 3 | 100% |
 | Gate 2 | Utility | 3 | 3 | 100% |
 | Gate 3 | Necessity | 3 | 2 | 67% |
-| **Final pool** | | | 2 | |
+| **Final pool** | | | 2 |
+| Gate 4 | Challenge (on the draft) | n/a | Verdict: STANDS | |
 
 ---
 
@@ -55,6 +61,7 @@ The answer lives entirely in this repository's own skill files. No open-web, doc
 
 - [x] `hunt-log.md`
 - [x] `gathered.md`
+- [x] `sources.md`
 - [x] `evaluated.md`
 - [x] `deep-dive.md`
 

@@ -100,3 +100,4 @@ Return your findings in this exact format for the Gatherer:
 - **Recency matters.** For technical topics, older sources may be outdated. Flag source dates.
 - **Do not summarise prematurely.** Return raw intel. The Gatherer pools it. The Evaluators filter it. The Deep Dive synthesises it. Your job is to hunt, not to conclude.
 - **Do not fabricate.** If you cannot find information on a topic, say so clearly in your gaps section. Never invent sources or content.
+- **Record the exact reference and how much you read.** For every item give the precise URL, path, issue number, page or endpoint, and say whether you read the source in `full`, an `excerpt`, or only a search `snippet`. The Gatherer registers this, and the Challenge Evaluator checks citations against it.

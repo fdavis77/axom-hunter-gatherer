@@ -18,7 +18,7 @@
 
 ### Item 1.1
 **From:** GitHub Hunter
-**Source:** `skills/coordinator.md`, "Coordinator Decision Logic"
+**Source:** S1 — `skills/coordinator.md`, "Coordinator Decision Logic"
 **Flag:** ⭐ High signal
 
 The Coordinator asks what type of information the task needs, which sources are likely to hold it, and which are clearly irrelevant. It spawns only hunters with a reasonable chance of finding relevant material.
@@ -27,7 +27,7 @@ The Coordinator asks what type of information the task needs, which sources are 
 
 ### Item 1.2
 **From:** GitHub Hunter
-**Source:** `skills/coordinator.md`, "Hunter selection guide"
+**Source:** S2 — `skills/coordinator.md`, "Hunter selection guide"
 **Flag:** none
 
 A table maps task types to likely hunters, for example technical research to Web + GitHub, document analysis to Docs, and API behaviour to API + Web.
@@ -36,7 +36,7 @@ A table maps task types to likely hunters, for example technical research to Web
 
 ### Item 1.3
 **From:** GitHub Hunter
-**Source:** `README.md`, "Design Principles"
+**Source:** S3 — `README.md`, "Design Principles"
 **Flag:** none
 
 Principle 2, "Task-driven spawning": agents are only spawned when the task requires them.

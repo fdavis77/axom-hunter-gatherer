@@ -116,3 +116,4 @@ When multiple documents are provided:
 - **Contradictions are valuable.** If two documents disagree, that is signal, not noise. Highlight it prominently.
 - **Do not interpret.** Extract. The Deep Dive agent interprets. Your job is to surface what the documents actually contain.
 - **Missing information matters.** If the documents don't answer a key part of the task, say so explicitly. This tells the Coordinator to deploy other hunters.
+- **Record the exact reference and how much you read.** For every item give the precise URL, path, issue number, page or endpoint, and say whether you read the source in `full`, an `excerpt`, or only a search `snippet`. The Gatherer registers this, and the Challenge Evaluator checks citations against it.

@@ -50,10 +50,24 @@ Hunter    Hunter    Hunter   Hunter    Hunters
          ├── Gate 2: Is this useful?
          └── Gate 3: Do we need this?
                    │
+                   │
+                   ├── Sub-question Weak or a GAP?
+                   │   └── ONE targeted follow-up hunt, then back
+                   │       through the gates (loop-back)
                    ▼
-            DEEP DIVE AGENT
+            DEEP DIVE AGENT (draft)
          Works only on what passed
-         all three evaluation gates
+         all three evaluation gates.
+         Cites only from sources.md
+                   │
+                   ▼
+         CHALLENGE EVALUATOR (Gate 4)
+         Attacks the draft's conclusions,
+         checks every citation against
+         the source registry
+                   │
+                   ▼
+            DEEP DIVE AGENT (final)
                    │
                    ▼
             RAW OUTPUT (.md)
@@ -73,7 +87,8 @@ Every completed hunt produces a folder of raw markdown files:
   └── YYYY-MM-DD_task-name/
         ├── hunt-log.md       ← what was hunted, where, by which agent
         ├── gathered.md       ← everything collected before filtering
-        ├── evaluated.md      ← what passed the 3 gates and why
+        ├── sources.md        ← numbered registry of every source, with how much was read
+        ├── evaluated.md      ← what passed the 3 gates, plus the Gate 4 challenge
         └── deep-dive.md      ← final synthesised research output
 ```
 
@@ -106,11 +121,13 @@ hunter-gatherer/
 │     └── /evaluators
 │           ├── relevance-eval.md      ← Gate 1: Is this what we need?
 │           ├── utility-eval.md        ← Gate 2: Is this useful?
-│           └── necessity-eval.md      ← Gate 3: Do we need this?
+│           ├── necessity-eval.md      ← Gate 3: Do we need this?
+│           └── challenge-eval.md      ← Gate 4: What would make this wrong? (runs on the draft)
 │
 ├── /output-templates
 │     ├── hunt-log.md
 │     ├── gathered.md
+│     ├── sources.md
 │     ├── evaluated.md
 │     └── deep-dive.md
 │
@@ -156,10 +173,16 @@ Agents are only spawned when the task requires them. No wasted compute.
 **3. Each hunter is a specialist**
 A web hunter thinks differently from a GitHub hunter. Specialisation produces better results.
 
-**4. Three gates, not one**
-Information passes through three independent evaluation agents before it reaches the deep dive. Bad data dies early.
+**4. Three gates, then a challenge**
+Information passes through three independent evaluation agents before it reaches the deep dive. Bad data dies early. Then a fourth agent attacks the draft's conclusions, so a finding has to survive an argument against it.
 
-**5. Infinitely extensible**
+**5. Gaps get one more try**
+If a sub-question is still weak after Gate 3, the Coordinator runs one targeted follow-up hunt before writing it up as a gap. One round only, so cost stays bounded.
+
+**6. Cite from the registry or not at all**
+Every source is numbered in `sources.md` with how much of it was actually read. The deep dive may only cite registered sources, and the Challenge Evaluator checks that it does.
+
+**7. Infinitely extensible**
 The protocol is open. Add new hunters for Reddit, arXiv, YouTube transcripts, Notion, Slack — anything. See `/spec/contributing.md`.
 
 ---

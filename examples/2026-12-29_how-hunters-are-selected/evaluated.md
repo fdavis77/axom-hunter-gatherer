@@ -40,3 +40,12 @@ All three items are first-party, directly verifiable and current. All PASS. Prio
 | How does the Scout's output feed that choice? | nothing | ⚠️ GAP |
 
 Final pool for Deep Dive: 2. Coverage gap: Scout hand-off.
+
+---
+
+# Gate 4 — Challenge Evaluation
+
+**Load-bearing claim:** the Coordinator spawns hunters selectively rather than all by default [S1, S3].
+**Objections:** none found. Attack tried: counter-evidence in the pool (none) and overreach (the claim matches S1's wording). The pool is first-party, so selection bias is the open risk.
+**Citation check:** S1, S2 and S3 are all in the registry and all read in full.
+**Verdict:** STANDS (FATAL 0, MAJOR 0, MINOR 0)

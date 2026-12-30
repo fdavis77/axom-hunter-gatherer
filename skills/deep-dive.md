@@ -26,6 +26,8 @@ You receive:
 - The **final pool** — all intelligence items that passed all three evaluation gates
 - The **[[necessity-eval]]'s gap analysis** — what the pool is missing
 - The **[[necessity-eval]]'s recommendations** — what to treat with confidence vs. caution
+- The **source registry** (`sources.md`) — the only sources you may cite
+- On the second pass: the **[[challenge-eval]]'s objections** to your draft
 
 ---
 
@@ -50,7 +52,11 @@ For each gap:
 - Explain why it matters (or doesn't) to the overall research
 - Suggest where a human researcher might find this information
 
-### Step 4: Write the deep dive
+### Step 3b: Cite from the registry only
+
+Cite every factual claim with its registry ID, for example `[S3]`. Do not cite anything that is not in `sources.md`. If you want to state something no registered source supports, either drop it or label it clearly as your own inference. Where the only support for a claim is a `snippet`-depth source, say so in the claim's confidence note.
+
+### Step 4: Write the deep dive (draft)
 
 Structure your output to directly answer the task and its sub-questions. Use the format below, adapted to the nature of the task.
 
@@ -130,14 +136,32 @@ Save as `deep-dive.md` in the hunt output folder.
 
 ---
 
+## Challenge Results
+
+[Added on the final pass. For each objection raised by the Challenge Evaluator: the objection, its severity, and what you did about it (revised the finding, lowered confidence, or rebutted it with evidence from the pool).]
+
+---
+
 ## Source Index
 
-[A clean list of every source used in this deep dive, with URLs or document references where available]
+[Only sources cited above, by registry ID, copied from `sources.md`. Never list a source that is not in the registry.]
 
-1. [Source 1] — [URL or reference]
-2. [Source 2] — [URL or reference]
+1. S1 — [URL or reference] — [depth read]
+2. S2 — [URL or reference] — [depth read]
 [...]
 ```
+
+---
+
+## Second Pass — Responding to the Challenge
+
+When the [[challenge-eval]] returns objections:
+
+- **FATAL:** the conclusion cannot stand as written. Change it, or show with evidence from the pool why the objection fails.
+- **MAJOR:** state the objection in *Contradictions and Contested Areas* and lower the affected confidence rating unless you can rebut it.
+- **MINOR:** address it in the text or note it.
+- Fix every citation the Challenge Evaluator found missing from the registry.
+- Fill in the *Challenge Results* section. Do not delete an objection because it is inconvenient.
 
 ---
 
@@ -147,5 +171,6 @@ Save as `deep-dive.md` in the hunt output folder.
 - **Answer the task directly.** Never bury the answer. Put it in the executive summary. Build to it throughout the sections.
 - **Acknowledge uncertainty.** If the evidence is contested, say so. If a finding relies on a single source, flag it. Research credibility comes from honesty about its limits.
 - **Write for a human.** The output of a deep dive will be read by a person who needs to act on it or think with it. Write clearly, not technically. Explain jargon. Use structure that aids comprehension.
+- **Cite from the registry, or do not cite.** A source you cannot point to is a source the reader cannot check.
 - **Gaps are not failure.** A hunt that finds a gap has done valuable work. Knowing what you don't know is a research result.
 - **Do not invent.** If the intelligence pool doesn't contain it, you don't write it as fact. You write that it is unknown and where to look.

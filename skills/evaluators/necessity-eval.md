@@ -121,6 +121,8 @@ After reviewing the final pool, map items against the Scout's sub-questions:
 
 **Coverage gaps identified:** [list any sub-questions with weak or no coverage]
 
+**Follow-up hunt request:** [for each Weak or GAP sub-question: the sub-question, what is already covered, which hunter type is most likely to fill it. Write `none` if every sub-question is Adequate or Strong. The [[coordinator]] uses this for its Loop-Back Rule.]
+
 **Evaluator recommendation:**
 [Final notes for the Deep Dive agent — what the pool is strong on, what is missing, what to treat with caution]
 ```
@@ -130,7 +132,7 @@ After reviewing the final pool, map items against the Scout's sub-questions:
 ## Necessity Evaluator Principles
 
 - **Lean is not sparse.** A lean pool covers all the task's sub-questions thoroughly with no redundancy. A sparse pool has gaps. Know the difference.
-- **Gaps are as important as finds.** If a sub-question has no coverage, flag it clearly. The Deep Dive agent needs to know what they don't have.
+- **Gaps are as important as finds.** If a sub-question has no coverage, flag it clearly. The Deep Dive agent needs to know what they don't have. The first time you flag one, it also triggers a follow-up hunt, so say precisely what would fill it.
 - **Drop with confidence.** If an item is genuinely redundant, drop it. The earlier stages have already validated what passed — you are not throwing away good information.
 - **Corroboration has diminishing returns.** One confirmation is valuable. Two is useful. Three is the limit. The fourth source saying the same thing adds nothing.
 - **Balance matters.** A pool with five sources saying the same thing and no dissenting view is not balanced research. Preserve diverse perspectives.

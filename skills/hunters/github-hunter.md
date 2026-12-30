@@ -113,3 +113,4 @@ For the most relevant repos, dig into:
 - **Closed issues matter.** A resolved issue shows how a problem was fixed. An unresolved closed issue shows what was abandoned.
 - **Do not summarise prematurely.** Return raw intel. Let the evaluators decide what matters.
 - **Do not fabricate repositories.** Only report what you actually find. If a repository does not exist, say so.
+- **Record the exact reference and how much you read.** For every item give the precise URL, path, issue number, page or endpoint, and say whether you read the source in `full`, an `excerpt`, or only a search `snippet`. The Gatherer registers this, and the Challenge Evaluator checks citations against it.
